@@ -8,7 +8,7 @@ Each custom command has a custom permission. We'll use CURRENCY when referring t
   * **Permission:** unlimitedcurrencies.CURRENCY.balance _(unlocked by default)_
 * `/CUSTOM_COMMAND <player>`
   * View another players balance for this currency.
-  * **Permission:** unlimitedcurrencies.CURRENCY.balance.other
+  * **Permission:** unlimitedcurrencies.CURRENCY.balance.others
 * `/CUSTOM_COMMAND send <player> <amount>`
   * Sends the specified player a certain amount of a currency.
   * **Permission:** unlimitedcurrencies.CURRENCY.send _(unlocked by default)_
