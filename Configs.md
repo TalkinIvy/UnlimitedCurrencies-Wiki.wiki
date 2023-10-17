@@ -9,7 +9,7 @@ This is the default config.yml
 # Configuring the config.yml file
 #
 # Not quite sure how this file works? Head to the wiki to find out more information.
-# https://wiki.link
+# Config file: https://github.com/TalkinIvy/UnlimitedCurrencies-Wiki/wiki/Configs#configyml
 
 storage:
   # You can seamlessly change the storage type to either locally stored data or data stored on MySQL.
@@ -40,7 +40,7 @@ This is the default messages.yml
 # Configuring the messages.yml file
 #
 # Not quite sure how this file works? Head to the wiki to find out more information.
-# https://wiki.link
+# https://github.com/TalkinIvy/UnlimitedCurrencies-Wiki/wiki/Configs#messagesyml
 
 general:
   no_permission: <red>You do not have permission to do that.
