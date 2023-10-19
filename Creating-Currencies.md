@@ -110,4 +110,60 @@ falling_hologram:
 ### action_bar:
 The action bar will be sent to a player when they gain or lose a currency for a specific amount of configurable time.
 
-You can turn the action bar that appears when you gain currency an/or lose currency on and off. You can also change both of the contents of the action bar as you please. Use the placeholders `%amount%` to display the amount gained/lost and `%currency%` to display the name of the currency.
+You can turn the action bar that appears when you gain currency and/or lose currency on and off. You can also change both of the contents of the action bar as you please. Use the placeholders `%amount%` to display the amount gained/lost and `%currency%` to display the name of the currency.
+
+*Example:*
+```yaml
+  action_bar:
+    gain_enabled: true
+    gain_output: <gold><b>+%amount% %currency%</b>
+    lose_enabled: false
+    lose_output: <red><b>-%amount% %currency%</b>
+    display_duration: 2
+```
+
+### sounds:
+The sounds system in Unlimited Currencies is fully customisable. You can send a list of sounds to a player when they gain or lose a currency, these sounds can also be delayed so it'll wait a few seconds before playing the next sound in the list, meaning you can almost create custom sounds. The volume and pitch of each sound can also be changed.
+
+You can turn the sounds played when gaining and/or losing currency on and off.
+
+When adding sounds to the list, you'll format it in the following way:
+* `[SOUND_NAME] <VOLUME> <PITCH> <WAIT_TAG>`
+
+So it'd look something like this:
+* `[BLOCK_ANVIL_BREAK] 1 0 <wait:0.5>`
+
+In this case a BLOCK_ANVIL_BREAK sound will play at a volume of 1 (default volume) and a pitch of 0 (default pitch). Adding <wait:#> (# = seconds) at the end will cause the next sound in the list to be played X seconds after that sound is played.
+
+*Example:*
+```yaml
+  sounds:
+    cooldown: 1
+    gain_enabled: true
+    # [SOUND_NAME] (VOLUME) (PITCH) <WAIT_TAG>
+    # Adding <wait:#> to the end of a sound will make it so it waits X seconds before playing the next sound in the list
+    gain:
+    - '[BLOCK_ANVIL_BREAK] 1 0 <wait:0.5>' # this will wait 0.5 seconds before playing the next sound
+    - '[ITEM_ARMOR_EQUIP_DIAMOND] 1 0 <wait:0.25>'
+    - '[ENTITY_PLAYER_LEVELUP] 1 2'
+    lose_enabled: false
+    lose:
+    - '[BLOCK_ANVIL_BREAK] 1 0 <wait:0.5>'
+    - '[BLOCK_WOODEN_BUTTON_CLICK_OFF] 1 0 <wait:0.25>'
+    - '[BLOCK_WOODEN_BUTTON_CLICK_OFF] 2 0.5'
+```
+
+### particles:
+The particles system works just like the sounds system outlined above. You can list out particles that spawn when a player gains or loses a currency, optionally you can delay particles from spawning, so it waits a few seconds before spawning the next particle in the list allowing you to create almost custom particles.
+
+When you're adding a particle to the list, you can specify the location at which it's spawned (which is relative to the location of the player), you can set the amount of particles to be spawned, the radius in which they're all spawned (relative to the location you set) and the speed at which they spawn.
+
+You can turn the particles spawned when gaining and/or losing currency on and off.
+
+When adding particles to the list, you'll format it in the following way:
+* `[SOUND_NAME] (LOCATION X, Y & Z) (AMOUNT) (RADIUS) (SPEED) <WAIT_TAG>`
+
+So it'd look something like this:
+* `[CRIT] ~ ~ ~ 5 2 0.01 <wait:1>`
+
+In this case, CRIT is the particle to spawn, ~ ~ ~ is the location (which just means keep it at the exact location of the player), then we're going to spawn 5 particles in a radius of 2 blocks around the location and they'll spawn at a speed of 0.01 (which is slow). Then, we have a wait tag (<wait:#> # = seconds) which means it'll wait X seconds before spawning the next particle in the list.
